@@ -1,0 +1,7 @@
+CompileFlags:
+  CompilationDatabase: build/Debug
+---
+If:
+  PathMatch: .*\.cu
+CompileFlags:
+  Add: [-std=c++20]
