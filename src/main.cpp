@@ -1,7 +1,5 @@
 #include "aschllm/kern.h"
 #include "aschllm/core/device_info.h"
-#include <iostream>
-#include <algorithm>
 #include <vector>
 #include "spdlog/spdlog.h"
 
@@ -13,7 +11,7 @@ auto main(int argc, char **argv) -> int
         exit(EXIT_FAILURE);
     }
     auto threads_per_block = atol(argv[1]);
-    auto total_elements = atol(argv[2]);
+    auto total_elements = atol(argv[0]);
 
     std::vector<float> x(total_elements);
     std::vector<float> y(total_elements, 0.);
