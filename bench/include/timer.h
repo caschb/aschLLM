@@ -1,7 +1,6 @@
 #pragma once
 #include "aschllm/core/event.h"
 #include "aschllm/core/stream.h"
-#include <utility>
 
 namespace AschLLMBench
 {
