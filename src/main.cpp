@@ -1,6 +1,7 @@
 #include "aschllm/kern.h"
 #include "aschllm/core/device_info.h"
 #include <vector>
+#include <cstdlib>
 #include "spdlog/spdlog.h"
 
 auto main(int argc, char **argv) -> int
@@ -10,8 +11,9 @@ auto main(int argc, char **argv) -> int
         spdlog::error("Usage {} <threads_per_block> <total_elements>", argv[0]);
         exit(EXIT_FAILURE);
     }
-    auto threads_per_block = atol(argv[1]);
-    auto total_elements = atol(argv[0]);
+
+    auto threads_per_block = strtol(argv[1], nullptr, 10);
+    auto total_elements = strtol(argv[0], nullptr, 10);
 
     std::vector<float> x(total_elements);
     std::vector<float> y(total_elements, 0.);
