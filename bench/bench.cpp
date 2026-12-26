@@ -1,5 +1,6 @@
 #include "aschllm/core/device_info.h"
 #include "aschllm/kernels/copy.h"
+#include "aschllm/kernels/spin.h"
 #include "aschllmbench/stats.h"
 #include "aschllmbench/timer.h"
 
@@ -10,13 +11,14 @@
 #include <vector>
 
 auto main(int argc, char **argv) -> int {
-  if (argc != 3) {
-    spdlog::error("Usage {} <total_elements> <repeats>", argv[0]);
+  if (argc != 4) {
+    spdlog::error("Usage {} <total_elements> <cycles> <repeats>", argv[0]);
     exit(EXIT_FAILURE);
   }
 
   auto total_elements = strtol(argv[1], nullptr, 10);
-  auto repeats = strtol(argv[2], nullptr, 10);
+  auto cycles = strtol(argv[2], nullptr, 10);
+  auto repeats = strtol(argv[3], nullptr, 10);
 
   std::vector<float> x(total_elements);
   std::vector<float> y(total_elements, 0.);
@@ -67,6 +69,23 @@ auto main(int argc, char **argv) -> int {
   }
 
   auto stats = AschLLM::Bench::Stats::compute_stats(timers);
+
+  spdlog::info("Median duration: {}", stats.median);
+
+  timers.clear();
+
+  for (auto i = 0l; i < repeats; ++i) {
+
+    AschLLM::Bench::Timer timer;
+    timer.start_timer(stream);
+    AschLLM::Kernels::spin(cycles, stream);
+
+    timer.stop_timer(stream);
+    stream.synchronize();
+
+    timers.push_back(std::move(timer));
+  }
+  stats = AschLLM::Bench::Stats::compute_stats(timers);
 
   spdlog::info("Median duration: {}", stats.median);
 
