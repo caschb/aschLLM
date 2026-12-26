@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 #include <cuda_runtime.h>
 #include <utility>
 #include <span>
@@ -8,6 +9,19 @@
 
 namespace AschLLM
 {
+    template <class T>
+    struct DeviceSpan 
+    {
+        T *buffer_dev = nullptr;
+        size_t length = 0;
+
+        DeviceSpan<T> subspan(std::size_t offset, std::size_t count) const {
+            static_assert(offset + count < length, "");
+
+            return DeviceSpan<T>{.buffer_dev =  this->buffer_dev[offset], .length =  count};
+        }
+    };
+
     template <class T>
     class DeviceBuffer
     {
@@ -84,6 +98,10 @@ namespace AschLLM
         {
             SIZE_CHECK(get_length(), buffer_host.size());
             CUDA_CHECK(cudaMemcpy(buffer_host.data(), buffer_dev, get_size(), ::cudaMemcpyDeviceToHost));
+        }
+
+        DeviceSpan<T> as_span() {
+            return DeviceSpan<T>{.buffer_dev = buffer_dev, .length = length};
         }
     };
 }
