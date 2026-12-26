@@ -2,7 +2,7 @@
 #include "aschllm/core/error_handling.h"
 #include <cuda_runtime.h>
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     void Timer::start_timer(const AschLLM::Stream &stream) const
     {
@@ -21,4 +21,4 @@ namespace AschLLMBench
         return duration;
     }
 
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

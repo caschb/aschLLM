@@ -1,11 +1,11 @@
 #pragma once
 #include "stats.h"
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     class RunInfo
     {
     private:
         Stats stats;
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

@@ -1,6 +1,6 @@
 #include "l2_flusher.h"
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     void L2Flusher::flush_stream(const AschLLM::Stream &stream)
     {

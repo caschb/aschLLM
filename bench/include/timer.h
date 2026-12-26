@@ -2,7 +2,7 @@
 #include "aschllm/core/event.h"
 #include "aschllm/core/stream.h"
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     class Timer
     {
@@ -16,4 +16,4 @@ namespace AschLLMBench
         float get_duration() const;
 
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

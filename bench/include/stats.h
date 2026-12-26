@@ -3,7 +3,7 @@
 #include <cstddef>
 #include "timer.h"
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     struct Stats
     {
@@ -17,4 +17,4 @@ namespace AschLLMBench
 
         Stats static compute_stats(std::span<const Timer> timers);
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

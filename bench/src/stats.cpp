@@ -6,7 +6,7 @@
 #include <vector>
 #include <cmath>
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     Stats Stats::compute_stats(std::span<const Timer> timers)
     {
@@ -30,4 +30,4 @@ namespace AschLLMBench
         stats.coeffient_of_variation = stats.stddev / stats.mean;
         return stats;
     }
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

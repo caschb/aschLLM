@@ -5,7 +5,7 @@
 #include "aschllm/core/stream.h"
 #include "aschllm/core/device_info.h"
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     class L2Flusher
     {
@@ -17,4 +17,4 @@ namespace AschLLMBench
 
         void flush_stream(const AschLLM::Stream &stream);
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

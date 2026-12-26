@@ -1,8 +1,8 @@
 #pragma once
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     class Writer
     {
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench

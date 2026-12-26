@@ -3,7 +3,7 @@
 #include "run_info.h"
 #include <string>
 
-namespace AschLLMBench
+namespace AschLLM::Bench
 {
     class Harness
     {
@@ -15,4 +15,4 @@ namespace AschLLMBench
         Harness();
         RunInfo operator()(const Spec spec, auto &&kernel_launcher) const;
     };
-} // namespace AschLLMBench
+} // namespace AschLLM::Bench
