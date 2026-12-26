@@ -13,6 +13,6 @@ struct CopyConfig {
   size_t block_size = 32;
 };
 
-void copy(AschLLM::DeviceSpan<float> dst, AschLLM::DeviceSpan<float> src,
-          AschLLM::Stream &stream, CopyConfig config = {});
+void copy(DeviceSpan<float> dst, DeviceSpan<float> src, Stream &stream,
+          CopyConfig config = {});
 } // namespace AschLLM::Kernels
