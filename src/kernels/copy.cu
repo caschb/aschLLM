@@ -3,6 +3,8 @@
 #include "aschllm/core/device_info.h"
 #include "aschllm/core/error_handling.h"
 
+#include "spdlog/spdlog.h"
+
 #include <driver_types.h>
 
 #include <algorithm>
@@ -36,6 +38,9 @@ void launch(CopyVariant variant, float *dst, float *src, size_t total_elements,
   const auto cap =
       std::size_t(dev_info.getSharedMultiprocessorCount()) * blocksPerSm;
   const auto grid = std::min(needed, cap);
+
+  spdlog::debug("Work: {} Needed: {} Cap: {} Grid: {}", work, needed, cap,
+                grid);
 
   switch (variant) {
 
