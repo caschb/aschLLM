@@ -1,5 +1,6 @@
 #include "aschllm/core/device_info.h"
 #include "aschllm/kernels/copy.h"
+#include "stats.h"
 #include "timer.h"
 
 #include "spdlog/cfg/env.h"
@@ -9,12 +10,13 @@
 #include <vector>
 
 auto main(int argc, char **argv) -> int {
-  if (argc != 2) {
-    spdlog::error("Usage {} <total_elements>", argv[0]);
+  if (argc != 3) {
+    spdlog::error("Usage {} <total_elements> <repeats>", argv[0]);
     exit(EXIT_FAILURE);
   }
 
   auto total_elements = strtol(argv[1], nullptr, 10);
+  auto repeats = strtol(argv[2], nullptr, 10);
 
   std::vector<float> x(total_elements);
   std::vector<float> y(total_elements, 0.);
@@ -44,14 +46,17 @@ auto main(int argc, char **argv) -> int {
   x_dev.copy_host_to_dev(x);
   AschLLM::Stream stream;
 
-  AschLLM::Bench::Timer timer;
+  std::vector<AschLLM::Bench::Timer> timers;
+  for (auto i = 0l; i < repeats; ++i) {
 
-  timer.start_timer(stream);
-  AschLLM::Kernels::copy(y_dev.as_span(), x_dev.as_span(), stream);
-  timer.stop_timer(stream);
-  stream.synchronize();
+    AschLLM::Bench::Timer timer;
+    timer.start_timer(stream);
+    AschLLM::Kernels::copy(y_dev.as_span(), x_dev.as_span(), stream);
+    timer.stop_timer(stream);
+    stream.synchronize();
 
-  spdlog::info("Elapsed time: {}", timer.get_duration());
+    timers.push_back(std::move(timer));
+  }
 
   y_dev.copy_dev_to_host(y);
 
@@ -60,6 +65,10 @@ auto main(int argc, char **argv) -> int {
     spdlog::error("Mismatch! x: {}, y: {}", *msm.first, *msm.second);
     return EXIT_FAILURE;
   }
+
+  auto stats = AschLLM::Bench::Stats::compute_stats(timers);
+
+  spdlog::info("Median duration: {}", stats.median);
 
   return EXIT_SUCCESS;
 }
