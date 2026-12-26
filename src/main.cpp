@@ -1,5 +1,5 @@
 #include "aschllm/core/device_info.h"
-#include "aschllm/kern.h"
+#include "aschllm/kernels/copy.h"
 
 #include "spdlog/spdlog.h"
 
@@ -37,7 +37,22 @@ auto main(int argc, char **argv) -> int {
     x[i] = 10. * (i + 1);
   }
 
-  run_copy_kernel_basic(threads_per_block, x, y);
+  AschLLM::DeviceBuffer<float> x_dev(x.size());
+  AschLLM::DeviceBuffer<float> y_dev(y.size());
+  x_dev.copy_host_to_dev(x);
+  AschLLM::Stream stream;
+
+  AschLLM::Kernels::copy(y_dev.as_span(), x_dev.as_span(), stream);
+
+  stream.synchronize();
+
+  y_dev.copy_dev_to_host(y);
+
+  auto msm = std::mismatch(x.begin(), x.end(), y.begin());
+  if (msm.first != x.end()) {
+    spdlog::error("Mismatch! x: {}, y: {}", *msm.first, *msm.second);
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
 }
