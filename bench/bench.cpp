@@ -1,7 +1,7 @@
 #include "aschllm/core/device_info.h"
 #include "aschllm/kernels/copy.h"
-#include "stats.h"
-#include "timer.h"
+#include "aschllmbench/stats.h"
+#include "aschllmbench/timer.h"
 
 #include "spdlog/cfg/env.h"
 #include "spdlog/spdlog.h"
